@@ -1,0 +1,196 @@
+# VibeTeams plan
+
+**Goal:** find out in 8 weeks whether solo AI-assisted developers who don't know each other can form teams, keep working together, and ship.
+
+Numbers and time limits here are starting proposals. Change them before launch if they don't suit you.
+
+## 1. Main decisions
+
+| Decision | Why |
+|---|---|
+| **Creators own their repositories.** VibeTeams never hosts member code. | It is the strongest protection available, and nobody has to trust the server owner with their work. |
+| **Discord is for talking, not for secrets.** | Server administrators can see private channels. |
+| **Members sign agreements with each other,** not with VibeTeams. | It keeps you out of their disputes. You supply templates only. |
+| **Quiet projects are archived, not deleted.** | It clears clutter without punishing people for having a life. |
+| **No always-on bot for the trial.** | Discord's own features cover most of it. Build a bot only once the manual work becomes a burden. |
+
+### What "protected" can honestly mean
+
+An NDA discourages copying and gives someone a basis for a claim. It does not prevent copying, and enforcing one across countries is costly. Anyone given access to code can keep a copy after access is removed.
+
+So never promise that work is safe. Promise that creators control access, and teach them to share in stages:
+
+1. **Public pitch:** nothing confidential.
+2. **Small first task:** needs no private code.
+3. **Signed agreement:** real names, both sides.
+4. **Read access,** then write access once trust is earned.
+
+## 2. Discord layout
+
+### Roles
+
+| Role | How you get it | What it allows |
+|---|---|---|
+| Creator | Chosen on joining | Post in #looking-for-members and request a project space |
+| Contributor | Chosen on joining | Labels you as available to join projects |
+| Moderator | Appointed | Handle reports, remove posts, time people out |
+| Admin | You only | Everything |
+
+People can choose both Creator and Contributor, and change later.
+
+### Channels
+
+| Category | Channel | Who can post |
+|---|---|---|
+| Start here | #rules | Admin |
+| | #announcements | Admin |
+| Community | #introductions | Everyone |
+| | #general | Everyone |
+| | #help | Everyone |
+| | #show-off (forum) | Everyone |
+| Team up | #looking-for-members (forum) | Creators |
+| | #looking-for-projects (forum) | Everyone |
+| Voice | Co-working | Everyone |
+| Staff (hidden) | #reports, #mod-log | Moderators |
+
+All text channels except Staff are shown to newcomers by default. This satisfies Discord's onboarding requirement of [at least 7 default channels, 5 of which everyone can post in](https://docs.discord.com/developers/resources/guild#modify-guild-onboarding).
+
+### Project spaces
+
+Each approved project gets its own category, which works as the creator's folder:
+
+- **#updates:** visible to everyone for public projects, or only to the team for private ones.
+- **#team-chat:** visible to the team only.
+
+You give the creator **Manage Permissions** on their category, so they can add and remove people without asking you.
+
+Discord allows [50 categories per server](https://support.discord.com/hc/en-us/articles/33694251638295-Discord-Account-Caps-Server-Caps-and-More). The fixed layout uses 5, which leaves 45 including archived projects. Limit the trial to one project per creator and 20 active projects. Beyond that, switch to one channel per project.
+
+## 3. How a project runs
+
+1. **List.** The creator posts the [listing form](templates/LISTING_AND_APPLICATION.md).
+2. **Approve.** You check that it states what contributors get and breaks no rules, then open a project space.
+3. **Apply.** Contributors apply by the method the creator chose.
+4. **Agree.** Both sign what the creator requires: the [NDA](templates/MUTUAL_NDA.md), the [collaboration agreement](templates/COLLABORATION_AGREEMENT.md), or the creator's own terms.
+5. **Build.** The creator adds them to the project space and the repository.
+6. **Update.** The creator posts at least every 14 days. The [rules](community/RULES.md) set out what happens if they don't.
+7. **Finish.** They ship, hand over or close, and post the result in #show-off.
+
+The collaboration agreement matters as much as the NDA. Without written terms, contributors may own the code they wrote, which can block a creator from selling or relicensing the project.
+
+### Repository guidance for creators
+
+| Project | Suggested setup |
+|---|---|
+| Public | A public repository with a licence. Contributors work through forks and pull requests. |
+| Private | A private repository in a free GitHub organization owned by the creator. Start contributors on read access. |
+
+Two GitHub limits to tell creators about:
+
+- In a private repository under a **personal** account, [collaborators can't be given read-only access](https://docs.github.com/en/enterprise-server@3.19/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository). Hence the organization.
+- [Protected branches in private repositories need a paid plan](https://docs.github.com/en/get-started/learning-about-github/githubs-plans). On a free plan, anyone with write access can change the main branch directly.
+
+Creators should also keep API keys out of the repository, and replace shared keys whenever someone leaves.
+
+## 4. Your responsibility as the owner
+
+The rules say that members are responsible for their own content and that VibeTeams is not a party to their agreements. That is worth saying, but it doesn't remove every duty. You still need to act on reports and follow Discord's rules, and some laws may apply whatever the disclaimer says.
+
+Before the public launch:
+
+- Have a lawyer review the two agreement templates and the disclaimer. If you can't, keep the "template only" warnings prominent.
+- Recruit at least one moderator in a different time zone.
+- Turn on two-factor authentication for yourself and all moderators.
+
+## 5. Letting Claude set up the server
+
+You create a Discord bot and give Claude Code its token through a local file. Claude then writes and runs a setup script that builds the layout.
+
+### What you do
+
+1. Create the server in Discord, or choose an existing one.
+2. In **Server Settings**, enable **Community**.
+3. In the [Discord Developer Portal](https://discord.com/developers/applications), create an application named "VibeTeams Setup". On its **Bot** page, turn off **Public Bot** and copy the token.
+4. In this project folder, create a file named `.env` containing:
+
+   ```text
+   DISCORD_BOT_TOKEN=your-token
+   DISCORD_GUILD_ID=your-server-id
+   ```
+
+   To get the server ID, turn on Developer Mode in Discord's settings, then right-click the server and choose **Copy Server ID**.
+5. In the portal's **OAuth2** page, generate an invite link with the `bot` scope and these permissions: Manage Server, Manage Roles, Manage Channels, View Channels, Send Messages, Create Public Threads, Send Messages in Threads, Manage Messages, Pin Messages, Manage Threads, Embed Links, Attach Files, Read Message History, Connect, Speak. Open it and add the bot to your server.
+6. Tell Claude Code it's ready.
+
+**Never paste the token into a chat, a Discord message or this repository.** Anyone holding it controls the bot. The `.env` file is already excluded from Git. If the token leaks, reset it in the portal.
+
+Don't share your Discord password or have Claude operate your personal account. Discord doesn't allow automated user accounts.
+
+### Who does what
+
+| Task | Who |
+|---|---|
+| Roles, channels, permissions and onboarding questions | Claude, by script |
+| Posting the rules and pinned guides | Claude, by script |
+| Creating a project space | Claude, by script, when you ask |
+| Giving a creator Manage Permissions on their space | You, because Discord limits this to administrators |
+| Listing projects that are overdue an update | Claude, by script, when you ask |
+| Approving projects, handling reports and banning people | You and moderators |
+| Posting to Reddit | You, from your own account |
+
+Claude only works while you are running it. It is not a round-the-clock moderator. The script should show its planned changes before making them, and be safe to run twice.
+
+## 6. Timeline
+
+| When | What | Move on when |
+|---|---|---|
+| **Set up** | Build the server. Test it with a second account as a Creator, a Contributor and an outsider. | An outsider can't see private spaces, and a creator can add someone unaided |
+| **Before launch** | Post the [discussion post](promo/POSTS.md). List your own project first. | 5 creators have agreed to join |
+| **Weeks 1–2** | Soft launch with those creators and people they invite. | 2 teams have formed, or you know why not |
+| **Weeks 3–6** | Public launch. Hold one live demo session every 2 weeks. | |
+| **Weeks 7–8** | Pause new projects, interview members, publish results. | |
+
+Don't open to the public with empty channels. Contributors who find no projects won't come back.
+
+## 7. What to measure
+
+Record these weekly:
+
+| Measure | Target by week 8 |
+|---|---|
+| Members who picked a role | 50 |
+| Projects listed | 10 |
+| Teams formed (2 or more people, with work started) | 5 |
+| Teams that posted an update in the last 14 days | 3 |
+| Projects shipped (something other people can use) | 1 |
+
+Member count matters least. The key measure is how many teams are still active.
+
+Ask everyone who leaves a team, and every creator at the end:
+
+1. What nearly stopped you from joining or sharing your project?
+2. Did you use an agreement? Did it help?
+3. Why did the team continue or stop?
+4. Would you do it again?
+
+**At week 8:** continue if at least 3 teams are active. Change the format if teams formed but faded. Close it if fewer than 2 teams ever formed, and publish what you learnt either way.
+
+## 8. Main risks
+
+| Risk | Response |
+|---|---|
+| Someone copies a project | Share in stages, sign first, ban offenders, use the host's copyright complaint process |
+| Malware disguised as a project or test task | Rule 6, quick removal, immediate ban |
+| Many ideas people, few contributors | Ask creators to contribute to one other project. Favour listings with something already built. |
+| Teams fade after a week | Small first tasks, teams of 4 or fewer, 14-day updates |
+| Arguments over money or ownership | Listings must state both. Agree terms in writing before work starts. |
+| Too much work for you | The 20-project limit, moderators, then a bot if needed |
+
+## 9. Ideas for later
+
+Add these only if the trial shows a need:
+
+- a bot for applications, update reminders and archiving
+- a build weekend, where strangers pair up for 48 hours
+- a "completed a project" role, as a simple form of reputation
+- a public web page listing open projects

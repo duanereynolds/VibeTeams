@@ -1,0 +1,87 @@
+# Promotion posts
+
+Replace `[INVITE LINK]` and any other brackets before posting.
+
+**Before posting on Reddit:**
+
+- Read the subreddit's current rules. They haven't been checked for these drafts, and third-party summaries of r/vibecoding's promotion rules contradict each other.
+- If the rules don't clearly allow Discord links, send the moderator message below first.
+- Post to one subreddit at a time and stay around to answer comments.
+- Always say that you run the server.
+
+## Message to subreddit moderators
+
+> Hi, I'm starting a small, free Discord trial that helps solo AI-assisted developers form project teams. May I post about it here, and is an invite link OK? I'm happy to leave the link out or use a particular thread. The plan and rules are public: https://github.com/duanereynolds/VibeTeams
+
+## 1. Start a discussion (before launch, no invite link)
+
+**Suggested for:** r/vibecoding
+
+**Title:** Solo vibe coders: what would make you trust a stranger with your project?
+
+> AI tools make it possible to build a lot alone, but I think many solo projects would go further with a second person. The hard part is trust. Will they copy it? Will they vanish after a week? Who owns what?
+>
+> I'm planning a small trial to find out whether strangers can team up and ship something. My current thinking:
+>
+> - you keep your own repo and decide who gets in
+> - you agree ownership and any NDA before sharing private code
+> - projects post an update every 14 days or get archived
+>
+> What would you need to see before joining someone's project, or letting someone into yours? And if you've tried it, what went wrong?
+
+## 2. Find founding creators (soft launch)
+
+**Suggested for:** r/SideProject, or people who replied to post 1
+
+**Title:** Looking for 5 solo builders with a real project to test a team-up community
+
+> I'm running an 8-week trial called VibeTeams, a free Discord where solo developers using AI tools find people to build with.
+>
+> Before opening it up, I'm looking for 5 creators who have something started and could use a teammate. You'd get a project space on the server, control over who joins it, and templates for an NDA and collaboration agreement.
+>
+> In return I'd ask you to post a short update every 14 days and tell me honestly what isn't working.
+>
+> It's an experiment, so I can't promise you'll find a match. Comment with what you're building and who you need. The rules and full plan are here: https://github.com/duanereynolds/VibeTeams
+
+## 3. Public launch
+
+**Suggested for:** r/vibecoding, if its rules or moderators allow it
+
+**Title:** I'm testing whether solo vibe coders can form teams and ship. Want to try it?
+
+> I've opened VibeTeams, a free Discord for solo developers who build with AI and want to work with others.
+>
+> **If you have a project,** list it, say who you need, and choose who joins. Your code stays in your own repo.
+>
+> **If you want to join one,** browse the listings and apply. Every listing has to say whether it's paid, revenue share, open source or for fun.
+>
+> There are optional NDA and collaboration templates, because "who owns this?" is easier to answer on day one. They're starting points, not legal advice, and no document can fully stop someone copying code. So start small and share gradually.
+>
+> I run the server and this is a trial. After 8 weeks I'll post what worked and what didn't.
+>
+> Join: [INVITE LINK]
+> Rules and plan: https://github.com/duanereynolds/VibeTeams
+
+## 4. Results (after 8 weeks)
+
+**Title:** I tried to get solo vibe coders to form teams for 8 weeks. Here's what happened
+
+> Eight weeks ago I opened a Discord to see whether solo developers could team up and ship.
+>
+> - Members joined: [NUMBER]
+> - Projects listed: [NUMBER]
+> - Teams formed: [NUMBER]
+> - Teams still active at the end: [NUMBER]
+> - Projects shipped: [NUMBER]
+>
+> What worked: [FINDING]
+>
+> What didn't: [FINDING]
+>
+> What I'd do differently: [FINDING]
+
+Post this even if the numbers are poor.
+
+## Short post for X, Bluesky or LinkedIn
+
+> Building solo with AI and wish you had a teammate? I'm running an 8-week trial to see if solo devs can team up and ship. Keep your own repo, choose who joins, agree terms up front. Free: [INVITE LINK]
