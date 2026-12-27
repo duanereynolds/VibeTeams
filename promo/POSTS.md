@@ -13,7 +13,7 @@ Fill in anything in [BRACKETS] before posting.
 
 > Hi, I'm starting a small, free Discord trial that helps solo AI-assisted developers form project teams. May I post about it here, and is an invite link OK? I'm happy to leave the link out or use a particular thread. You can see the server and its rules here: https://discord.gg/EP8xTAHJXs
 
-## 1. Start a discussion (before launch, no invite link)
+## 1. Start a discussion (before launch)
 
 **Suggested for:** r/vibecoding
 
@@ -28,6 +28,8 @@ Fill in anything in [BRACKETS] before posting.
 > - projects post an update every 14 days or get archived
 >
 > What would you need to see before joining someone's project, or letting someone into yours? And if you've tried it, what went wrong?
+>
+> If you'd like to help shape it, the Discord is here: https://discord.gg/EP8xTAHJXs
 
 ## 2. Find founding creators (soft launch)
 
@@ -78,6 +80,8 @@ Fill in anything in [BRACKETS] before posting.
 > What didn't: [FINDING]
 >
 > What I'd do differently: [FINDING]
+>
+> The Discord is here if you'd like to join: https://discord.gg/EP8xTAHJXs
 
 Post this even if the numbers are poor.
 
