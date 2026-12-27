@@ -104,23 +104,35 @@ Before the public launch:
 
 ## 5. Letting Claude set up the server
 
-You create a Discord bot and give Claude Code its token through a local file. Claude then writes and runs a setup script that builds the layout.
+You create a Discord bot and give Claude Code its token through a local file. Claude then runs [the setup script](scripts/vibeteams.py), which builds the layout in your existing server.
+
+The script only adds things. It doesn't edit or delete the channels and roles you already have, and it can be run again safely.
 
 ### What you do
 
-1. Create the server in Discord, or choose an existing one.
-2. In **Server Settings**, enable **Community**.
-3. In the [Discord Developer Portal](https://discord.com/developers/applications), create an application named "VibeTeams Setup". On its **Bot** page, turn off **Public Bot** and copy the token.
-4. In this project folder, create a file named `.env` containing:
+1. In the [Discord Developer Portal](https://discord.com/developers/applications), create an application named "VibeTeams Setup".
+2. On its **Installation** page, set the install link to **None** and save. Then, on the **Bot** page, turn off **Public Bot**, so only you can add it to servers.
+3. Still on the **Bot** page, choose **Reset Token** and copy the token. Paste it into the `.env` file in this project folder, after `DISCORD_BOT_TOKEN=`. If there is no `.env` file, copy `.env.example`.
+4. On the **General Information** page, copy the **Application ID**. Put it into this link in place of `APP_ID`, then open the link and add the bot to your server:
 
    ```text
-   DISCORD_BOT_TOKEN=your-token
-   DISCORD_GUILD_ID=your-server-id
+   https://discord.com/oauth2/authorize?client_id=APP_ID&scope=bot&permissions=1494917131312
    ```
 
-   To get the server ID, turn on Developer Mode in Discord's settings, then right-click the server and choose **Copy Server ID**.
-5. In the portal's **OAuth2** page, generate an invite link with the `bot` scope and these permissions: Manage Server, Manage Roles, Manage Channels, View Channels, Send Messages, Create Public Threads, Send Messages in Threads, Manage Messages, Pin Messages, Manage Threads, Embed Links, Attach Files, Read Message History, Connect, Speak. Open it and add the bot to your server.
-6. Tell Claude Code it's ready.
+   The link asks for only these permissions: Manage Channels, Manage Server, View Channels, Send Messages, Manage Messages, Read Message History, Manage Roles, Manage Threads, Create Public Threads, Create Private Threads, Send Messages in Threads, Time Out Members.
+5. Tell Claude Code it's ready. Claude shows you the planned changes, then makes them once you agree.
+6. In **Server Settings**, turn on **Community**. Choose #rules as the rules channel and #mod-log for community updates.
+7. Tell Claude Code again. The second run adds the three forum channels and the question about roles.
+
+### Commands
+
+| Command | What it does |
+|---|---|
+| `python scripts/vibeteams.py setup` | Shows what would be created |
+| `python scripts/vibeteams.py project "Name" --creator USER_ID` | Shows a new project space. Add `--private` to hide its updates |
+| `python scripts/vibeteams.py overdue` | Lists projects that need an update |
+
+The first two change nothing until you add `--apply`.
 
 **Never paste the token into a chat, a Discord message or this repository.** Anyone holding it controls the bot. The `.env` file is already excluded from Git. If the token leaks, reset it in the portal.
 
@@ -131,20 +143,20 @@ Don't share your Discord password or have Claude operate your personal account. 
 | Task | Who |
 |---|---|
 | Roles, channels, permissions and onboarding questions | Claude, by script |
-| Posting the rules and pinned guides | Claude, by script |
+| Posting the rules, and updating them when RULES.md changes | Claude, by script |
 | Creating a project space | Claude, by script, when you ask |
 | Giving a creator Manage Permissions on their space | You, because Discord limits this to administrators |
 | Listing projects that are overdue an update | Claude, by script, when you ask |
 | Approving projects, handling reports and banning people | You and moderators |
 | Posting to Reddit | You, from your own account |
 
-Claude only works while you are running it. It is not a round-the-clock moderator. The script should show its planned changes before making them, and be safe to run twice.
+Claude only works while you are running it. It is not a round-the-clock moderator.
 
 ## 6. Timeline
 
 | When | What | Move on when |
 |---|---|---|
-| **Set up** | Build the server. Test it with a second account as a Creator, a Contributor and an outsider. | An outsider can't see private spaces, and a creator can add someone unaided |
+| **Set up** | Add the new layout to the existing server. Test it with a second account as a Creator, a Contributor and an outsider. | An outsider can't see private spaces, and a creator can add someone unaided |
 | **Before launch** | Post the [discussion post](promo/POSTS.md). List your own project first. | 5 creators have agreed to join |
 | **Weeks 1–2** | Soft launch with those creators and people they invite. | 2 teams have formed, or you know why not |
 | **Weeks 3–6** | Public launch. Hold one live demo session every 2 weeks. | |
