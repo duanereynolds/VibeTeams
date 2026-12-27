@@ -4,11 +4,13 @@ VibeTeams is a trial Discord community where solo developers who build with AI t
 
 You keep your own code. Creators own their repositories, choose who gets in, and set their own terms. VibeTeams provides a place to meet, some shared rules, and agreement templates you can use or ignore.
 
-**Status:** planning. The Discord server is not open yet.
+**[Join the VibeTeams Discord](https://discord.gg/EP8xTAHJXs)**
+
+**Status:** early trial. The server is open, and we're looking for our first creators and contributors.
 
 ## How it works
 
-1. **Join and pick a role.** Choose Creator, Contributor or both.
+1. **Join and pick a role.** Choose Creator, Contributor or both, then accept the rules.
 2. **Creators list a project.** Say what it is, who you need, and what contributors get in return.
 3. **Contributors apply.** The creator decides who to accept.
 4. **Agree terms first.** Sign whatever the creator asks for before any private code is shared.
