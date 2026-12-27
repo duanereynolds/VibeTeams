@@ -106,7 +106,7 @@ Before the public launch:
 
 You create a Discord bot and give Claude Code its token through a local file. Claude then runs [the setup script](scripts/vibeteams.py), which builds the layout in your existing server.
 
-The script only adds things. It doesn't edit or delete the channels and roles you already have, and it can be run again safely.
+The script only adds things. It doesn't edit or delete the channels and roles you already have, except to give all members basic permissions they lack, such as reading message history. It can be run again safely.
 
 ### What you do
 
