@@ -1,6 +1,6 @@
 # Promotion posts
 
-Replace `[INVITE LINK]` and any other brackets before posting.
+Fill in anything in [BRACKETS] before posting.
 
 **Before posting on Reddit:**
 
@@ -11,7 +11,7 @@ Replace `[INVITE LINK]` and any other brackets before posting.
 
 ## Message to subreddit moderators
 
-> Hi, I'm starting a small, free Discord trial that helps solo AI-assisted developers form project teams. May I post about it here, and is an invite link OK? I'm happy to leave the link out or use a particular thread. The plan and rules are public: https://github.com/duanereynolds/VibeTeams
+> Hi, I'm starting a small, free Discord trial that helps solo AI-assisted developers form project teams. May I post about it here, and is an invite link OK? I'm happy to leave the link out or use a particular thread. You can see the server and its rules here: https://discord.gg/EP8xTAHJXs
 
 ## 1. Start a discussion (before launch, no invite link)
 
@@ -41,7 +41,7 @@ Replace `[INVITE LINK]` and any other brackets before posting.
 >
 > In return I'd ask you to post a short update every 14 days and tell me honestly what isn't working.
 >
-> It's an experiment, so I can't promise you'll find a match. Comment with what you're building and who you need. The rules and full plan are here: https://github.com/duanereynolds/VibeTeams
+> It's an experiment, so I can't promise you'll find a match. Comment with what you're building and who you need, or join here: https://discord.gg/EP8xTAHJXs
 
 ## 3. Public launch
 
@@ -59,8 +59,7 @@ Replace `[INVITE LINK]` and any other brackets before posting.
 >
 > I run the server and this is a trial. After 8 weeks I'll post what worked and what didn't.
 >
-> Join: [INVITE LINK]
-> Rules and plan: https://github.com/duanereynolds/VibeTeams
+> Join: https://discord.gg/EP8xTAHJXs
 
 ## 4. Results (after 8 weeks)
 
@@ -84,4 +83,4 @@ Post this even if the numbers are poor.
 
 ## Short post for X, Bluesky or LinkedIn
 
-> Building solo with AI and wish you had a teammate? I'm running an 8-week trial to see if solo devs can team up and ship. Keep your own repo, choose who joins, agree terms up front. Free: [INVITE LINK]
+> Building solo with AI and wish you had a teammate? I'm running an 8-week trial to see if solo devs can team up and ship. Keep your own repo, choose who joins, agree terms up front. Free: https://discord.gg/EP8xTAHJXs
