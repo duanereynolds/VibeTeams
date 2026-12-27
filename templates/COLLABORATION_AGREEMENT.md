@@ -46,7 +46,7 @@ Under every option, each party keeps what it owned before this agreement. If the
 - **Payment.** The Creator pays every [QUARTER], within [30] days of its end, with a statement showing Net Revenue, the Pool and the points. Amounts under [AMOUNT AND CURRENCY] carry over to the next payment. The Contributor may ask to see the records behind a statement once a year.
 - **Leaving.** The Contributor keeps points already earned, and continues to be paid on them for [AS LONG AS THE PROJECT EARNS MONEY / X YEARS AFTER COMMERCIAL RELEASE].
 - **Losing points.** Points can be removed only for work that the Contributor had no right to submit.
-- **Selling the Project.** If the Creator sells or transfers the Project, the Pool receives its percentage of the price, and the Creator must make the new owner take on these payment terms.
+- **Selling the Project.** The sale price counts once, as part of Net Revenue. The Creator must also make the new owner take on these payment terms for money the Project earns after the sale.
 - **What points are not.** Points are a right to payment only. They don't give ownership of the Project, a vote, or shares in a company, and can't be sold or transferred without the Creator's written agreement.
 
 *Example: the Project makes 10,000 in Net Revenue in a quarter, so a 30% Pool is 3,000. The Contributor has 20 of the 100 points earned so far, and receives 600.*
