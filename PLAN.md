@@ -104,7 +104,7 @@ Before the public launch:
 
 ## 5. Letting Claude set up the server
 
-You create a Discord bot and give Claude Code its token through a local file. Claude then runs [the setup script](scripts/vibeteams.py), which builds the layout in your existing server.
+You create a Discord bot and give Claude Code its token through a local file. Claude then runs a setup script, kept on the owner's computer and not in this repository, which builds the layout in your existing server.
 
 The script only adds things. It doesn't edit or delete the channels and roles you already have, except to give all members basic permissions they lack, such as reading message history. It can be run again safely.
 
@@ -124,15 +124,7 @@ The script only adds things. It doesn't edit or delete the channels and roles yo
 6. In **Server Settings**, turn on **Community**. Choose #rules as the rules channel and #mod-log for community updates.
 7. Tell Claude Code again. The second run adds the three forum channels and the question about roles.
 
-### Commands
-
-| Command | What it does |
-|---|---|
-| `python scripts/vibeteams.py setup` | Shows what would be created |
-| `python scripts/vibeteams.py project "Name" --creator USER_ID` | Shows a new project space. Add `--private` to hide its updates |
-| `python scripts/vibeteams.py overdue` | Lists projects that need an update |
-
-The first two change nothing until you add `--apply`.
+### Keep it safe
 
 **Never paste the token into a chat, a Discord message or this repository.** Anyone holding it controls the bot. The `.env` file is already excluded from Git. If the token leaks, reset it in the portal.
 
