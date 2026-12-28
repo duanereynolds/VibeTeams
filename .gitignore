@@ -7,3 +7,5 @@ backups/
 drafts/
 scripts/
 tests/
+.venv/
+data/

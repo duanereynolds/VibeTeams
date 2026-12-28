@@ -12,7 +12,8 @@ Numbers and time limits here are starting proposals. Change them before launch i
 | **Discord is for talking, not for secrets.** | Server administrators can see private channels. |
 | **Members sign agreements with each other,** not with VibeTeams. | It keeps you out of their disputes. You supply templates only. |
 | **Quiet projects are archived, not deleted.** | It clears clutter without punishing people for having a life. |
-| **No always-on bot for the trial.** | Discord's own features cover most of it. Build a bot only once the manual work becomes a burden. |
+| **One always-on bot, for playtesting only.** | Holding reports until payment needs it. Discord's own features cover the rest of the trial. |
+| **The bot holds reports, never money.** | Members pay each other directly, which keeps VibeTeams out of handling payments. |
 
 ### What "protected" can honestly mean
 
@@ -50,6 +51,8 @@ People can choose both Creator and Contributor, and change later.
 | | #show-off (forum) | Everyone |
 | Team up | #looking-for-members (forum) | Creators |
 | | #looking-for-projects (forum) | Everyone |
+| Playtesting | #playtesting (forum) | Everyone |
+| | #playtest-orders | Nobody directly: the bot opens a private thread for each order |
 | Voice | Co-working | Everyone |
 | Staff (hidden) | #reports, #mod-log | Moderators |
 
@@ -64,7 +67,7 @@ Each approved project gets its own category, which works as the creator's folder
 
 You give the creator **Manage Permissions** on their category, so they can add and remove people without asking you.
 
-Discord allows [50 categories per server](https://support.discord.com/hc/en-us/articles/33694251638295-Discord-Account-Caps-Server-Caps-and-More). The fixed layout uses 5, which leaves 45 including archived projects. Limit the trial to one project per creator and 20 active projects. Beyond that, switch to one channel per project.
+Discord allows [50 categories per server](https://support.discord.com/hc/en-us/articles/33694251638295-Discord-Account-Caps-Server-Caps-and-More). The fixed layout uses 6, which leaves 44 including archived projects. Limit the trial to one project per creator and 20 active projects. Beyond that, switch to one channel per project.
 
 ## 3. How a project runs
 
@@ -92,6 +95,34 @@ Two GitHub limits to tell creators about:
 
 Creators should also keep API keys out of the repository, and replace shared keys whenever someone leaves.
 
+### How a playtest runs
+
+Creators can pay for a test or swap tests, from day one. The [forms](templates/PLAYTESTING.md) show what each side writes.
+
+| Step | Paid test | Swap |
+|---|---|---|
+| 1. Offer | The creator presses **Order a playtest** in #playtest-orders and writes a brief | Same |
+| 2. Accept | The tester accepts within 3 days | The other creator accepts and writes a brief for their own game |
+| 3. Report | The tester submits within the agreed 1 to 30 days | Both submit |
+| 4. Preview | The creator sees the issue counts and one full issue | None |
+| 5. Pay | The creator pays directly within 7 days, then the tester confirms | None |
+| 6. Release | The bot releases the report | The bot releases both once both are in |
+| 7. Rate | Each rates the other from 1 to 5 | Same |
+
+When something goes wrong:
+
+| Problem | What the bot does |
+|---|---|
+| The report is late | Reminds them at the deadline, and ends the order 3 days later. It shows as missed on that person's record. |
+| The creator doesn't pay | Reminds them after 4 days, and records the order as unpaid after 7. Paying later clears it. |
+| The tester doesn't confirm payment | Tells moderators in #reports after 3 days. It never releases a report by itself. |
+| The tester says payment hasn't arrived | Tells moderators straight away |
+| Someone deletes the order's thread | Cancels the order, and tells moderators if testing had started |
+
+Moderators decide only whether to release the report, using `/playtest release` or `/playtest cancel`. They never decide refunds, and can't rule on their own orders.
+
+Ratings come only from completed orders, and only each person's latest rating counts. They are not the "points" in the collaboration agreement, which are a right to be paid. Suggest members keep paid tests under about 50 USD during the trial, because the bot can't undo a payment reversal.
+
 ## 4. Your responsibility as the owner
 
 The rules say that members are responsible for their own content and that VibeTeams is not a party to their agreements. That is worth saying, but it doesn't remove every duty. You still need to act on reports and follow Discord's rules, and some laws may apply whatever the disclaimer says.
@@ -116,13 +147,22 @@ The script only adds things. It doesn't edit or delete the channels and roles yo
 4. On the **General Information** page, copy the **Application ID**. Put it into this link in place of `APP_ID`, then open the link and add the bot to your server:
 
    ```text
-   https://discord.com/oauth2/authorize?client_id=APP_ID&scope=bot&permissions=1494917131312
+   https://discord.com/oauth2/authorize?client_id=APP_ID&scope=bot&permissions=1494917180464
    ```
 
-   The link asks for only these permissions: Manage Channels, Manage Server, View Channels, Send Messages, Manage Messages, Read Message History, Manage Roles, Manage Threads, Create Public Threads, Create Private Threads, Send Messages in Threads, Time Out Members.
+   The link asks for only these permissions: Manage Channels, Manage Server, View Channels, Send Messages, Manage Messages, Read Message History, Manage Roles, Manage Threads, Create Public Threads, Create Private Threads, Send Messages in Threads, Time Out Members, Embed Links, Attach Files.
 5. Tell Claude Code it's ready. Claude shows you the planned changes, then makes them once you agree.
 6. In **Server Settings**, turn on **Community**. Choose #rules as the rules channel and #mod-log for community updates.
-7. Tell Claude Code again. The second run adds the three forum channels and the question about roles.
+7. Tell Claude Code again. The second run adds the forum channels and the question about roles.
+
+### Run the playtest bot
+
+The playtest bot uses the same Discord application and token. Unlike setup, it must keep running: while it is off, its buttons and commands don't work. Orders are saved, and time limits are applied when it starts again.
+
+1. Run the setup script first, so the channels exist.
+2. Test it on your computer with two accounts: one full paid order and one swap.
+3. Before announcing it, move it to a small always-on host that keeps its files between restarts. Run only one copy.
+4. Back up its database, which holds unreleased reports. Keep backups private, and delete them within 30 days.
 
 ### Keep it safe
 
@@ -142,7 +182,7 @@ Don't share your Discord password or have Claude operate your personal account. 
 | Approving projects, handling reports and banning people | You and moderators |
 | Posting to Reddit | You, from your own account |
 
-Claude only works while you are running it. It is not a round-the-clock moderator.
+Claude only works while you are running it. It is not a round-the-clock moderator. The playtest bot runs without Claude.
 
 ## 6. Timeline
 
@@ -167,6 +207,8 @@ Record these weekly:
 | Teams formed (2 or more people, with work started) | 5 |
 | Teams that posted an update in the last 14 days | 3 |
 | Projects shipped (something other people can use) | 1 |
+| Playtests completed, paid and swapped | 10 |
+| Paid reports that ended unpaid | Under 1 in 10 |
 
 Member count matters least. The key measure is how many teams are still active.
 
@@ -186,6 +228,7 @@ Ask everyone who leaves a team, and every creator at the end:
 | Someone copies a project | Share in stages, sign first, ban offenders, use the host's copyright complaint process |
 | Malware disguised as a project or test task | Rule 6, quick removal, immediate ban |
 | Many ideas people, few contributors | Ask creators to contribute to one other project. Favour listings with something already built. |
+| A creator doesn't pay, or a tester denies being paid | Held reports, visible records, moderator release, low prices |
 | Teams fade after a week | Small first tasks, teams of 4 or fewer, 14-day updates |
 | Arguments over money or ownership | Listings must state both. Agree terms in writing before work starts. |
 | Too much work for you | The 20-project limit, moderators, then a bot if needed |

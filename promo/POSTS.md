@@ -63,7 +63,31 @@ Fill in anything in [BRACKETS] before posting.
 >
 > Join: https://discord.gg/EP8xTAHJXs
 
-## 4. Results (after 8 weeks)
+## 4. Playtesting feature
+
+**Suggested for:** a subreddit for indie or solo game developers whose rules allow it
+
+**Title:** I run a small Discord for solo devs, and we just added playtest swaps: you test mine, I test yours
+
+> Getting useful feedback on a solo game is hard. Friends are too nice, and "any feedback welcome" posts mostly get silence.
+>
+> So I've added playtesting to VibeTeams, the free Discord I run for solo developers who build with AI tools. There are two ways to do it:
+>
+> **Swap:** you and another dev test each other's games. A bot holds both reports and releases them together, so nobody does the work and gets nothing back.
+>
+> **Paid:** you agree a price with a tester. When their report is in, you see a preview with the number of issues found and one issue in full. You pay them directly, they confirm, and the bot releases the rest.
+>
+> You choose what you want tested and which questions you want answered. Reports cover the first 10 minutes, where the tester would have quit, bugs by severity, and their top 3 changes.
+>
+> Some honest limits: the bot never touches money, so it can't refund anyone, and testers aren't vetted. Start with a swap or a small test. Trading tests for store reviews isn't allowed.
+>
+> The server is also for finding teammates. You keep your own repo and decide who joins.
+>
+> It's new and small, so early members will shape how it works. If you've paid for or swapped playtests before, what made the feedback worth having?
+>
+> Join: https://discord.gg/EP8xTAHJXs
+
+## 5. Results (after 8 weeks)
 
 **Title:** I tried to get solo vibe coders to form teams for 8 weeks. Here's what happened
 

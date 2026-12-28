@@ -31,11 +31,20 @@ By joining, you agree to these rules and to Discord's own Terms of Service and C
 
 Post an update to reverse any step before deletion. After archiving, ask a moderator to reopen the space. If you need a break, say so in your updates channel and the clock stops for up to 30 days.
 
+## Playtesting
+
+12. **Order through the bot.** Agree the price, or a swap, and the deadline before testing starts. Both people must be 18 or over for a paid test.
+13. **Pay for the work, not for praise.** Pay on time once the report is in, even if you disagree with it. Never ask for, or offer, a public store review in return.
+14. **Confirm payment honestly.** Testers must confirm as soon as the money arrives. Never claim to have paid when you haven't, and never reverse a genuine payment.
+15. **Share builds safely.** Use a browser, Steam Playtest or TestFlight build where you can. Never ask a tester to turn off their antivirus or use a real login.
+
+The bot holds test reports, never money. Members pay each other directly, and VibeTeams can't recover a payment. If you disagree about payment, a moderator can decide whether to release the report, but not whether anyone gets a refund. Unpaid orders and missed reports show on your playtesting record. Report text and order threads are deleted 30 days after an order ends.
+
 ## Who is responsible for what
 
 - **You are responsible for what you post** and for the projects you run or join.
 - **VibeTeams is not a party to any agreement between members.** We don't vet members, check code, hold money, or enforce contracts.
-- **Private channels are not secret from everyone.** Server administrators can technically see every channel. Keep confidential material in your own repository.
+- **Private channels are not secret from everyone.** Server administrators can technically see every channel, and moderators can see playtest orders and reports. Keep confidential material in your own repository.
 - **We still moderate.** We may remove content or members that break these rules, wherever it is posted.
 
 ## If something goes wrong
